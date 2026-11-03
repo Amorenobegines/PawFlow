@@ -4,10 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
- 
+ /**
+ * Modelo para representar una mascota.
+ */
 class Pet extends Model
 {
-
+    /**
+     * Atributos que se pueden asignar masivamente.
+     * @var array<string> atributos que se pueden asignar masivamente
+     */
     protected $fillable = [
         'name',
         'breed',
@@ -20,13 +25,21 @@ class Pet extends Model
         'client_id',
     ];
     
-    // RELACIÓN N:1 - Una mascota pertenece a un client
+    /**
+     *  Obtiene la relación con el modelo Client.
+     *  Relación N:1 - una mascota pertenece a un cliente
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo de la mascota pertenece a un cliente
+     */
     public function client()
     {
         return $this->belongsTo(Client::class);
     }
 
-    // RELACIÓN 1:N - Una mascota puede tener muchas appointments
+    /**
+     *  Obtiene la relación con el modelo Appointment.
+     *  Relación 1:N - una mascota puede tener muchas citas
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany de las citas que pertenecen a la mascota
+     */
     public function appointments()
     {
         return $this->hasMany(Appointment::class); 

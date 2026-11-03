@@ -8,10 +8,13 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User; 
 
+/**
+ * Middleware para verificar los roles del usuario.
+ */
 class RoleMiddleware
 {
     /**
-     * Handle an incoming request.
+     *  Verifica si el usuario autenticado tiene uno de los roles permitidos.
      *
      * @param  Closure(Request): (Response)  $next
      */

@@ -9,10 +9,20 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Controller para manejar la solicitud de enlace de restablecimiento de contraseña del usuario.
+ * Este controlador proporciona métodos para mostrar la vista de solicitud de enlace de restablecimiento de contraseña y para manejar la solicitud de enlace de restablecimiento de contraseña.
+ */
 class PasswordResetLinkController extends Controller
 {
     /**
-     * Display the password reset link request view.
+     * Retorna la vista de solicitud de enlace de restablecimiento de contraseña.
+     * @return View la vista de solicitud de enlace de restablecimiento de contraseña
+     * @throws ValidationException si el correo electrónico del usuario no es válido
+     * @throws ValidationException si el correo electrónico del usuario no está registrado o verificado
+     * @throws ValidationException si el correo electrónico del usuario no tiene permisos para restablecer la contraseña
+     * @throws ValidationException si el correo electrónico del usuario no tiene una cuenta activa
+     * @throws ValidationException si el correo electrónico del usuario no tiene una cuenta válida
      */
     public function create(): View
     {

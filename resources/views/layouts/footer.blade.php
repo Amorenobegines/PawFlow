@@ -49,13 +49,15 @@
 
                 <ul class="space-y-4 text-sm">
                     <li><a href="/" class="hover:text-teal-600 transition duration-200">Inicio</a></li>
-                    <li><a href="/services" class="hover:text-teal-600 transition duration-200">Nuestros servicios</a>
+                    <li><a href="#servicios" class="hover:text-teal-600 transition duration-200">Nuestros servicios</a>
                     </li>
-                    <li><a href="/citas" class="hover:text-teal-600 transition duration-200">Pedir cita</a></li>
-                    <li><a href="/contacto" class="hover:text-teal-600 transition duration-200">Contacto</a></li>
+                    <li><a href="{{ route('login') }}" class="hover:text-teal-600 transition duration-200">Pedir
+                            cita</a></li>
+                    <li><a href="{{ route('contacts.index') }}"
+                            class="hover:text-teal-600 transition duration-200">Contacto</a></li>
                 </ul>
 
-                <a href="/citas"
+                <a href="{{ route('login') }}"
                     class="inline-flex items-center gap-2 mt-7 px-6 py-2.5 rounded-full
                            bg-teal-500 text-white text-sm font-medium hover:bg-teal-600
                            transition duration-200 shadow-sm">

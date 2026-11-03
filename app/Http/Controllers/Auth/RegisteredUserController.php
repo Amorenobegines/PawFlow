@@ -13,10 +13,18 @@ use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+
+/**
+ * Controller para manejar el registro de nuevos clientes.
+ * Este controlador proporciona métodos para mostrar el formulario de registro y para manejar la solicitud de registro de un nuevo cliente.
+ */
 class RegisteredUserController extends Controller
 {
     /**
      * Mostrar el formulario de registro.
+     * @return View la vista del formulario de registro
+     * @throws ValidationException si el formulario de registro no es válido
+     * @throws ValidationException si el correo electrónico del cliente ya está registrado
      */
     public function create(): View
     {
@@ -25,6 +33,10 @@ class RegisteredUserController extends Controller
 
     /**
      * Registrar un nuevo cliente.
+     * @param Request $request contiene la solicitud de registro del cliente
+     * @return RedirectResponse redirecciona a la página de destino después del registro
+     * @throws ValidationException si el formulario de registro no es válido
+     * @throws ValidationException si el correo electrónico del cliente ya está registrado
      */
     public function store(Request $request): RedirectResponse
     {
@@ -62,12 +74,13 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
+        // Disparar el evento Registered para el nuevo cliente registrado
         event(new Registered($client));
 
-        Auth::guard('client')->login($client);
+        Auth::guard('client')->login($client); // Iniciar sesión automáticamente al cliente registrado
 
-        $request->session()->regenerate();
+        $request->session()->regenerate(); // Regenerar la sesión para evitar ataques de fijación de sesión
 
-        return redirect()->route('client.dashboard');
+        return redirect()->route('client.dashboard'); // Redireccionar al dashboard del cliente después del registro
     }
 }

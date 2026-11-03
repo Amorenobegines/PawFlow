@@ -9,20 +9,21 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<User>
+ * Fábrica para el modelo User
+ * @extends Factory<User> se utiliza para generar instancias de usuarios con datos ficticios para pruebas y desarrollo
  */
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     *  El nombre del modelo que esta fábrica representa.
+     * @var class-string<User> almacena la clase del modelo User que esta fábrica generará
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+     * Define el estado predeterminado del modelo.
+     * @return array<string, mixed> un arreglo asociativo que representa los atributos predeterminados del modelo User
+    */
     public function definition(): array
     {
         return [
@@ -37,7 +38,8 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     *  Indica que el usuario no ha verificado su correo electrónico.
+     * @return static devuelve la instancia de la fábrica con el estado modificado para indicar que
      */
     public function unverified(): static
     {

@@ -14,10 +14,16 @@ use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Controller para manejar la solicitud de nueva contraseña del usuario.
+ * Este controlador proporciona métodos para mostrar la vista de restablecimiento de contraseña y para manejar la solicitud de nueva contraseña.
+ */
 class NewPasswordController extends Controller
 {
     /**
-     * Display the password reset view.
+     * Retorna la vista de restablecimiento de contraseña.
+     * @param Request $request contiene la solicitud de restablecimiento de contraseña
+     * @return View la vista de restablecimiento de contraseña
      */
     public function create(Request $request): View
     {

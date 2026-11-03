@@ -72,6 +72,14 @@ it('blocks staff booking times that overlap and ignores the appointment being ed
     $this->actingAs($data['staff'])
         ->getJson(route('appointments.availability', [
             'date' => $date,
+            'user_id' => $data['staff']->id,
+        ]))
+        ->assertOk()
+        ->assertJsonPath('unavailable_times', ['17:00', '17:30']);
+
+    $this->actingAs($data['staff'])
+        ->getJson(route('appointments.availability', [
+            'date' => $date,
             'user_id' => $data['anotherStaff']->id,
             'service_ids' => [$data['shortService']->id],
         ]))

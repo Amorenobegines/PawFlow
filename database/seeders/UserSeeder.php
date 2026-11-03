@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
         'name' => 'Alicia',
         'last_name' => 'Moreno',
         'email' => 'admin@peluqueria.com',
-        'password' => Hash::make('12345678'),
+        'password' => Hash::make(''),
         'role_id' => 1
     ]);
     }

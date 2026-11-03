@@ -24,14 +24,20 @@
                         </a>
                     </dd>
                 </div>
+
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Fecha y hora</dt>
                     <dd class="mt-1 text-gray-900">{{ $appointment->date }} {{ $appointment->time }}</dd>
                 </div>
                 <div>
+                    <dt class="text-sm font-medium text-gray-500">Duración total</dt>
+                    <dd class="mt-1 text-gray-900">{{ $appointment->services->sum('duration') }} minutos</dd>
+                </div>
+                <div>
                     <dt class="text-sm font-medium text-gray-500">Estado</dt>
                     <dd class="mt-1 text-gray-900">{{ $appointment->status }}</dd>
                 </div>
+
                 <div class="sm:col-span-2">
                     <dt class="text-sm font-medium text-gray-500">Servicios</dt>
                     <dd class="mt-1 text-gray-900">

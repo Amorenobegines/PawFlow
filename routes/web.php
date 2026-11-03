@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BlogController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\PetController;
@@ -9,15 +10,15 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController; 
 use App\Http\Controllers\Auth\ClientAuthController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Client\PetController as ClientPetController;
 use App\Http\Controllers\Client\AppointmentController as ClientAppointmentController;
 use App\Models\Appointment;
 use App\Models\Client;
 use App\Models\Pet;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [BlogController::class, 'home'])->name('home');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::view('/contacts', 'contact.index')->name('contacts.index');
 Route::get('/dashboard', function () {
     $user = auth()->user();
@@ -81,7 +82,16 @@ Route::middleware('auth')->group(function () {
         return view('client.dashboard');
     })->name('client.dashboard');
 
-    Route::middleware('auth:client')->prefix('cliente')->name('client.')->group(function () {
+        Route::get('/cliente/perfil', [ProfileController::class, 'edit'])
+            ->name('client.profile.edit');
+        Route::patch('/cliente/perfil', [ProfileController::class, 'update'])
+            ->name('client.profile.update');
+        Route::put('/cliente/password', [PasswordController::class, 'update'])
+            ->name('client.password.update');
+        Route::delete('/cliente/perfil', [ProfileController::class, 'destroy'])
+            ->name('client.profile.destroy');
+
+        Route::middleware('auth:client')->prefix('cliente')->name('client.')->group(function () {
 
         Route::get('/citas', [ClientAppointmentController::class, 'index'])
             ->name('appointments.index');

@@ -11,38 +11,49 @@
             <h1 class="text-2xl font-bold text-gray-800">Ficha de mascota</h1>
             <p class="mt-1 text-gray-500">{{ $pet->name }}</p>
 
-            <dl class="mt-6 grid gap-5 sm:grid-cols-2">
-                <div>
-                    <dt class="text-sm font-medium text-gray-500">Raza</dt>
-                    <dd class="mt-1 text-gray-900">{{ $pet->breed }}</dd>
+            <div class="mt-6 grid gap-6 md:grid-cols-3">
+                <dl class="grid gap-5 sm:grid-cols-2 md:col-span-2">
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Raza</dt>
+                        <dd class="mt-1 text-gray-900">{{ $pet->breed }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Edad</dt>
+                        <dd class="mt-1 text-gray-900">{{ $pet->age }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Peso</dt>
+                        <dd class="mt-1 text-gray-900">{{ $pet->weight }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Género</dt>
+                        <dd class="mt-1 text-gray-900">{{ $pet->gender }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Alergias</dt>
+                        <dd class="mt-1 text-gray-900">{{ $pet->allergic ? 'Sí' : 'No' }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Cliente</dt>
+                        <dd class="mt-1 text-gray-900">
+                            {{ $pet->client?->name }} {{ $pet->client?->last_name }}
+                        </dd>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <dt class="text-sm font-medium text-gray-500">Observaciones</dt>
+                        <dd class="mt-1 whitespace-pre-line text-gray-900">{{ $pet->observations ?: 'Sin observaciones' }}
+                        </dd>
+                    </div>
+                </dl>
+                <div class="flex justify-center md:justify-end">
+                    @if ($pet->photo)
+                        <img src="{{ asset('storage/' . $pet->photo) }}" alt="Foto de {{ $pet->name }}"
+                            class="h-24 w-24 rounded-full object-cover sm:h-32 sm:w-32">
+                    @else
+                        <span class="text-sm text-gray-500">Sin foto</span>
+                    @endif
                 </div>
-                <div>
-                    <dt class="text-sm font-medium text-gray-500">Edad</dt>
-                    <dd class="mt-1 text-gray-900">{{ $pet->age }}</dd>
-                </div>
-                <div>
-                    <dt class="text-sm font-medium text-gray-500">Peso</dt>
-                    <dd class="mt-1 text-gray-900">{{ $pet->weight }}</dd>
-                </div>
-                <div>
-                    <dt class="text-sm font-medium text-gray-500">Género</dt>
-                    <dd class="mt-1 text-gray-900">{{ $pet->gender }}</dd>
-                </div>
-                <div>
-                    <dt class="text-sm font-medium text-gray-500">Alergias</dt>
-                    <dd class="mt-1 text-gray-900">{{ $pet->allergic ? 'Sí' : 'No' }}</dd>
-                </div>
-                <div>
-                    <dt class="text-sm font-medium text-gray-500">Cliente</dt>
-                    <dd class="mt-1 text-gray-900">
-                        {{ $pet->client?->name }} {{ $pet->client?->last_name }}
-                    </dd>
-                </div>
-                <div class="sm:col-span-2">
-                    <dt class="text-sm font-medium text-gray-500">Observaciones</dt>
-                    <dd class="mt-1 whitespace-pre-line text-gray-900">{{ $pet->observations ?: 'Sin observaciones' }}</dd>
-                </div>
-            </dl>
+            </div>
         </section>
 
         <section class="mt-6 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">

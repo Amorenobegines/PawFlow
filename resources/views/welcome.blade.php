@@ -27,12 +27,15 @@
                 class="order-3 flex w-full items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold sm:order-none sm:w-auto sm:flex-wrap md:gap-x-8">
                 <a href="#servicios" class="transition hover:text-[#e77d65]">Servicios</a>
                 <a href="#galeria" class="transition hover:text-[#e77d65]">Galería</a>
+                <a href="#blog" class="transition hover:text-[#e77d65]">Blog</a>
                 <a href="#contacto" class="transition hover:text-[#e77d65]">Contacto</a>
             </div>
 
             <a href="{{ route('login') }}"
-                class="rounded-full bg-[#20312b] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#314b40]">
-                Reservar cita
+                class="inline-flex items-center gap-2  px-6 py-2.5 rounded-full
+                           bg-teal-500 text-white text-sm font-medium hover:bg-teal-600
+                           transition duration-200 shadow-sm">
+                Iniciar sesión
             </a>
         </nav>
     </header>
@@ -125,12 +128,14 @@
                     </div>
                 </div>
                 <div class="py-4 lg:pl-4">
-                    <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-[#d77760]">Un espacio para ellos
+                    <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-[#d77760]">Un espacio para
+                        ellos
                     </p>
                     <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Pequeños
                         cuidados.<br>Grandes colas felices.</h2>
                     <p class="mt-5 leading-7 text-[#62736b]">
-                        En AliCan creemos que una buena sesión empieza escuchando y respetando el ritmo de cada mascota.
+                        En AliCan creemos que una buena sesión empieza escuchando y respetando el ritmo de cada
+                        mascota.
                         Queremos que su visita sea una experiencia tranquila, cercana y llena de mimo.
                     </p>
                     <a href="{{ route('contacts.index') }}"
@@ -141,10 +146,35 @@
             </div>
         </section>
 
+        <section id="blog" class="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
+            <div class="mx-auto max-w-7xl">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-[#d77760]">Nuestro blog</p>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Consejos y cuidados</h2>
+                    <p class="mt-4 leading-7 text-[#62736b]">Artículos, consejos y curiosidades para que tu
+                        compañero
+                        esté siempre feliz y saludable.</p>
+                </div>
+
+                <div class="mt-12 grid gap-5 md:grid-cols-3">
+                    @foreach ($posts as $post)
+                        @include('blog.partials.post-card', ['post' => $post])
+                    @endforeach
+                </div>
+                <div class="mt-10 text-center">
+                    <a href="{{ route('blog.index') }}"
+                        class="inline-flex items-center gap-2 rounded-full bg-[#20312b] px-6 py-3 font-bold text-white transition hover:bg-[#314b40]">
+                        Ver todos los artículos <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section id="contacto" class="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
             <div
                 class="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-[#20312b] px-7 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
-                <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-[#ffc6ae]">¿Listos para su próximo
+                <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-[#ffc6ae]">¿Listos para su
+                    próximo
                     mimo?</p>
                 <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">Estaremos
                     encantados de cuidar de tu compañero.</h2>
@@ -163,19 +193,7 @@
         </section>
     </main>
 
-    <footer class="border-t border-[#e9e8df] px-5 py-7 sm:px-8">
-        <div
-            class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-[#62736b] sm:flex-row">
-            <a href="#inicio" class="font-extrabold text-[#20312b]">AliCan <span class="font-normal">· Dos
-                    Hermanas</span></a>
-            <div class="flex gap-5">
-                <a href="#servicios" class="transition hover:text-[#d77760]">Servicios</a>
-                <a href="#galeria" class="transition hover:text-[#d77760]">Galería</a>
-                <a href="{{ route('contacts.index') }}" class="transition hover:text-[#d77760]">Contacto</a>
-            </div>
-            <p>© {{ date('Y') }} AliCan</p>
-        </div>
-    </footer>
+    @include('layouts.footer')
 </body>
 
 </html>

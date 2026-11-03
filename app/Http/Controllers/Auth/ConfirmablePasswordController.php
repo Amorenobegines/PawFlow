@@ -9,10 +9,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Controller para manejar la confirmación de contraseña del usuario.
+ * Este controlador proporciona métodos para mostrar la vista de confirmación de contraseña y para confirmar la contraseña
+ */
 class ConfirmablePasswordController extends Controller
 {
     /**
      * Show the confirm password view.
+     * @return View la vista de confirmación de contraseña
      */
     public function show(): View
     {
@@ -21,6 +26,9 @@ class ConfirmablePasswordController extends Controller
 
     /**
      * Confirm the user's password.
+     * @param Request $request contiene la solicitud de confirmación de contraseña
+     * @return RedirectResponse redirecciona a la página de destino después de confirmar la contraseña
+     * @throws ValidationException si la contraseña no es válida
      */
     public function store(Request $request): RedirectResponse
     {

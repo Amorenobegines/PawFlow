@@ -7,10 +7,14 @@ use Illuminate\Support\Facades\Session;
 use App\Models\Client;
 use App\Models\Pet;
 
+/**
+ * Controlador para gestionar las mascotas.
+ */
 class PetController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     *  Muestra una lista de todas las mascotas y clientes.
+     * @return \Illuminate\View\View la vista con la lista de mascotas y clientes
      */
     public function index()
     {
@@ -21,7 +25,9 @@ class PetController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     *  Muestra el formulario para crear una nueva mascota.
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\View\View la vista del formulario de creación de mascota 
      */
     public function create(Request $request)
     {
@@ -34,7 +40,9 @@ class PetController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Almacena una nueva mascota en la base de datos.
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {
@@ -57,7 +65,9 @@ class PetController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     *  Muestra el recurso especificado.
+     * @param \App\Models\Pet $pet
+     * @return \Illuminate\View\View la vista del recurso especificado
      */
     public function show(Pet $pet)
     {
@@ -68,7 +78,9 @@ class PetController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Muestra el formulario para editar el recurso especificado.
+     * @param \App\Models\Pet $pet
+     * @return \Illuminate\View\View la vista del formulario de edición del recurso especificado
      */
     public function edit(Pet $pet)
     {
@@ -79,11 +91,14 @@ class PetController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     *  Actualiza el recurso especificado en la base de datos.
+     * @param \Illuminate\Http\Request $request
+     * @param \App\Models\Pet $pet
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(Request $request, Pet $pet)
     {
-        $this->authorize('update', $pet);
+        $this->authorize('update', $pet);   // Verificar si el usuario tiene permiso para actualizar la mascota
 
         $request->validate([
             'name' => 'required',
@@ -104,10 +119,12 @@ class PetController extends Controller
 
 
     /**
-     * Remove the specified resource from storage.
+     *  Elimina el recurso especificado de la base de datos.
+     * @param \App\Models\Pet $pet
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(Pet $pet)
-    {
+    {   // Verificar si el usuario tiene permiso para eliminar la mascota
         $this->authorize('delete', $pet);
         $pet->delete(); 
         return redirect()->route('pets.index')->with('success', 'Pet deleted successfully.');

@@ -378,7 +378,7 @@
                         return checkbox.value;
                     });
 
-                if (!appointmentDate.value || !employeeSelect.value || selectedServices.length === 0) {
+                if (!appointmentDate.value || !employeeSelect.value) {
                     appointmentTime.innerHTML = '';
                     originalTimeOptions.forEach(function(optionData) {
                         const option = document.createElement('option');
@@ -389,7 +389,7 @@
                     appointmentTime.value = '';
                     appointmentTime.disabled = false;
                     availabilityMessage.textContent =
-                        'Selecciona fecha, empleado y al menos un servicio para consultar la disponibilidad.';
+                        'Selecciona fecha y empleado para consultar la disponibilidad.';
                     return;
                 }
 
@@ -441,7 +441,9 @@
                     });
                     appointmentTime.value = selectedTime && !unavailable.has(selectedTime) ? selectedTime : '';
                     appointmentTime.disabled = false;
-                    availabilityMessage.textContent = unavailable.size ?
+                    availabilityMessage.textContent = selectedServices.length === 0 ?
+                        'Las horas ocupadas y pasadas están deshabilitadas. Selecciona un servicio para ajustar la disponibilidad a su duración.' :
+                        unavailable.size ?
                         'Las horas pasadas y las que se solapan con otra cita están deshabilitadas.' :
                         'No hay citas que bloqueen los horarios seleccionados.';
                 } catch (error) {
