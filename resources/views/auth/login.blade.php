@@ -43,6 +43,16 @@
                 Los mejores cuidados para el rey de la casa.
             </p>
 
+            <a href="{{ url('/') }}"
+                class="mt-6 inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-5 py-2.5 text-sm font-semibold text-pink-600 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-300 hover:bg-pink-100">
+                <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7"></path>
+                    <path d="M5 9v11h14V9M9 20v-7h6v7"></path>
+                </svg>
+                Ir al inicio
+            </a>
+
         </div>
 
 
@@ -59,9 +69,6 @@
                     Bienvenido/a
                 </h2>
 
-                <p class="text-gray-500 text-sm mt-2">
-                    Accede como cliente o como personal para gestionar tus citas y mascotas.
-                </p>
 
             </div>
 
@@ -205,27 +212,6 @@
                     </a>
 
                 </p>
-
-
-                <!-- ACCESO PERSONAL -->
-
-                <div class="text-center pt-4 border-t border-gray-100">
-
-                    <p class="text-xs text-gray-400 mb-1">
-                        Si eres cliente, también puedes iniciar sesión con tu correo y contraseña de cliente.
-                    </p>
-
-                    <a href="{{ route('login') }}"
-                        class="text-sm text-gray-500
-                               hover:text-pink-500
-                               transition">
-
-                        Acceso para personal
-
-                    </a>
-
-                </div>
-
             </form>
 
         </div>

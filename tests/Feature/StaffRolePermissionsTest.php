@@ -74,6 +74,7 @@ it('allows employees to consult the agenda and pet records without edit forms', 
         ->assertSee('Alergia conocida');
 
     $this->actingAs($data['user'])->get(route('clients.index'))->assertForbidden();
+    $this->actingAs($data['user'])->get(route('clients.show', $data['client']))->assertForbidden();
     $this->actingAs($data['user'])->get(route('services.index'))->assertForbidden();
 });
 
@@ -125,6 +126,22 @@ it('allows receptionists to manage clients and create or edit appointments but n
     $this->actingAs($data['user'])
         ->get(route('clients.index'))
         ->assertOk();
+
+    $this->actingAs($data['user'])
+        ->get(route('clients.show', $data['client']))
+        ->assertOk()
+        ->assertDontSee('storage/pets/max.jpg');
+
+    $data['pet']->update(['photo' => 'pets/max.jpg']);
+    $this->actingAs($data['user'])
+        ->get(route('clients.show', $data['client']))
+        ->assertOk()
+        ->assertSee('Ficha de Ana García')
+        ->assertSee('Max')
+        ->assertSee('storage/pets/max.jpg')
+        ->assertSee('Historial de citas')
+        ->assertSee('Baño')
+        ->assertSee('Pendiente');
 
     $this->actingAs($data['user'])
         ->get(route('appointments.edit', $data['appointment']))

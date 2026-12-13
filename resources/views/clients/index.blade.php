@@ -73,9 +73,9 @@
                             </div>
                             <div>
                                 <label for="phone" class="text-sm font-medium text-gray-700">Teléfono</label>
-                                <input type="text" name="phone" id="phone"
-                                    value="{{ old('phone', $isEdit ? $client->phone : '') }}" class="{{ $inputClass }}"
-                                    required>
+                                <input type="text" name="phone" id="phone" inputmode="numeric" pattern="[0-9]{9}"
+                                    maxlength="9" value="{{ old('phone', $isEdit ? $client->phone : '') }}"
+                                    class="{{ $inputClass }}" required>
                             </div>
                             <div>
                                 <label for="address" class="text-sm font-medium text-gray-700">Dirección</label>
@@ -133,7 +133,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="pet_allergic" class="text-sm font-medium text-gray-700">¿Tiene alergias?</label>
+                                <label for="pet_allergic" class="text-sm font-medium text-gray-700">¿Tiene
+                                    alergias?</label>
                                 <select name="pet_allergic" id="pet_allergic" class="{{ $inputClass }}" required>
                                     <option value="0" {{ $petAllergicValue == 0 ? 'selected' : '' }}>No</option>
                                     <option value="1" {{ $petAllergicValue == 1 ? 'selected' : '' }}>Sí</option>
@@ -227,7 +228,7 @@
                                             <p class="font-medium text-gray-700">{{ $petItem->breed }} ·
                                                 {{ $petItem->age }} años · {{ $petItem->weight }} kg</p>
                                             <p class="mt-0.5 text-xs text-gray-500">
-                                                {{ $petItem->gender === 'Male' ? 'Macho' : 'Hembra' }}
+                                                {{ $petItem->gender_label }}
                                                 · {{ $petItem->allergic ? 'Tiene alergias' : 'Sin alergias conocidas' }}
                                                 @if ($petItem->observations)
                                                     · {{ $petItem->observations }}
@@ -240,6 +241,12 @@
                                 </td>
                                 <td class="px-4 py-4">
                                     <div class="flex min-w-max flex-nowrap items-center gap-2">
+                                        @can('view', $clientItem)
+                                            <a href="{{ route('clients.show', $clientItem->id) }}"
+                                                class="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-pink-50 px-3 py-2 text-xs font-semibold text-pink-700 transition hover:bg-pink-100">
+                                                <i class="fa-solid fa-id-card mr-1.5"></i>Ficha
+                                            </a>
+                                        @endcan
                                         @can('update', $clientItem)
                                             <a href="{{ route('clients.edit', $clientItem->id) }}"
                                                 class="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-teal-50 px-3 py-2 text-xs font-semibold text-teal-700 transition hover:bg-teal-100">
@@ -278,6 +285,16 @@
         document.addEventListener('DOMContentLoaded', function() {
             const input = document.getElementById('email_filter');
             const rows = Array.from(document.querySelectorAll('#clientsTableBody tr'));
+            const phoneInput = document.getElementById('phone');
+
+            if (phoneInput) {
+                const restrictPhone = function() {
+                    phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 9);
+                };
+
+                restrictPhone();
+                phoneInput.addEventListener('input', restrictPhone);
+            }
 
             if (input) {
                 input.addEventListener('input', function() {

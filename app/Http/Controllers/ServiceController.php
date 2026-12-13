@@ -50,7 +50,7 @@ class ServiceController extends Controller
         ]);
         // Crea un nuevo servicio en la base de datos con los datos proporcionados
         Service::create($request->only(['name', 'type', 'price', 'duration']));
-        Session::flash('success', 'Service created successfully.');
+        Session::flash('success', 'Servicio creado correctamente.');
         return redirect()->route('services.index');
  
     }
@@ -95,7 +95,7 @@ class ServiceController extends Controller
         ]);
        
         $service->update($request->only(['name', 'type', 'price', 'duration']));
-        return redirect()->route('services.index')->with('success', 'Service updated successfully.');
+        return redirect()->route('services.index')->with('success', 'Servicio actualizado correctamente.');
     }
 
     /**
@@ -107,7 +107,7 @@ class ServiceController extends Controller
     {
         $this->authorize('delete', $service);   // Autoriza la acción de eliminar el servicio
         $service->delete();             // Elimina el servicio de la base de datos
-        Session::flash('success', 'Service deleted successfully.');
+        Session::flash('success', 'Servicio eliminado correctamente.');
         return redirect()->route('services.index'); // Redirige al usuario a la lista de servicios con un mensaje de éxito
     }
 }

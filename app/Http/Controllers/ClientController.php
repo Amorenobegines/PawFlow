@@ -58,7 +58,7 @@ class ClientController extends Controller
         $request->validate([
             'name' => 'required',
             'last_name' => 'required',
-            'phone' => 'required|numeric|digits_between:9,9',
+            'phone' => 'required|digits:9',
             'address' => 'required',
             'email' => 'required|email|unique:clients,email',
             'password' => 'nullable|min:6',
@@ -89,7 +89,7 @@ class ClientController extends Controller
             'observations' => $request->input('pet_observations'),
         ]);
         // Redirigir a la lista de clientes con un mensaje de éxito
-        return redirect()->route('clients.index')->with('success', 'Client and pet created successfully.');
+        return redirect()->route('clients.index')->with('success', 'Cliente y mascota creados correctamente.');
     }
 
     /**
@@ -100,9 +100,16 @@ class ClientController extends Controller
      */
     public function show(string $id)
     {
-        $client = Client::findOrFail($id);  // Obtener el cliente con el ID proporcionado o lanzar una excepción si no se encuentra
+        $client = Client::with([
+            'pets',
+            'appointments' => fn ($query) => $query
+                ->with(['pet', 'services', 'user'])
+                ->orderByDesc('date')
+                ->orderByDesc('time'),
+        ])->findOrFail($id);
+        $this->authorize('view', $client);
 
-        return view('clients.show', compact('client')); // Retornar la vista 'clients.show' con los detalles del cliente y su mascota
+        return view('clients.show', compact('client'));
     }
 
     /**
@@ -138,7 +145,7 @@ class ClientController extends Controller
         $request->validate([
             'name' => 'required',
             'last_name' => 'required',
-            'phone' => 'required',
+            'phone' => 'required|digits:9',
             'address' => 'required',
             'email' => 'required|email|unique:clients,email,' . $client->id,
             'password' => 'nullable|min:6',
@@ -175,7 +182,7 @@ class ClientController extends Controller
             $client->pets()->create($petPayload);
         }
         // Redirigir a la lista de clientes con un mensaje de éxito
-        return redirect()->route('clients.index')->with('success', 'Client and pet updated successfully.');
+        return redirect()->route('clients.index')->with('success', 'Cliente y mascota actualizados correctamente.');
     }
 
     /**
@@ -191,6 +198,6 @@ class ClientController extends Controller
         $this->authorize('delete', $client);    // Comprobar que el usuario tiene permiso para eliminar el cliente específico
         $client->delete();      // Eliminar el cliente específico y su mascota de la base de datos
         // Redirigir a la lista de clientes con un mensaje de éxito
-        return redirect()->route('clients.index')->with('success', 'Client deleted successfully.');
+        return redirect()->route('clients.index')->with('success', 'Cliente eliminado correctamente.');
     }
 }

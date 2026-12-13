@@ -9,6 +9,14 @@ test('registration screen can be rendered', function () {
 });
 
 test('new users can register', function () {
+    Client::create([
+        'name' => 'Test User',
+        'last_name' => 'Example',
+        'phone' => '555123456',
+        'address' => '123 Example Street',
+        'email' => 'test@example.com',
+    ]);
+
     $response = $this->post('/register', [
         'name' => 'Test User',
         'last_name' => 'Example',

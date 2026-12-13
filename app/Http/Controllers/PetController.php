@@ -61,7 +61,7 @@ class PetController extends Controller
 
         Pet::create($request->only(['name', 'breed', 'age', 'weight', 'gender', 'allergic', 'photo', 'observations', 'client_id']));
        
-        return redirect()->route('pets.index' )->with('success', 'Pet created successfully.');
+        return redirect()->route('pets.index' )->with('success', 'Mascota creada correctamente.');
     }
 
     /**
@@ -114,7 +114,7 @@ class PetController extends Controller
 
         $pet->update($request->only(['name', 'breed', 'age', 'weight', 'gender', 'allergic', 'photo', 'observations', 'client_id']));
        
-        return redirect()->route('pets.index')->with('success', 'Pet updated successfully.');
+        return redirect()->route('pets.index')->with('success', 'Mascota actualizada correctamente.');
     }
 
 
@@ -127,6 +127,6 @@ class PetController extends Controller
     {   // Verificar si el usuario tiene permiso para eliminar la mascota
         $this->authorize('delete', $pet);
         $pet->delete(); 
-        return redirect()->route('pets.index')->with('success', 'Pet deleted successfully.');
+        return redirect()->route('pets.index')->with('success', 'Mascota eliminada correctamente.');
     }
 }

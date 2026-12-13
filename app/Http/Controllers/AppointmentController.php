@@ -164,7 +164,7 @@ class AppointmentController extends Controller
         $appointment = Appointment::create($request->only(['date', 'time', 'status', 'client_id', 'pet_id', 'user_id']));
         $appointment->services()->attach($validated['service_ids']);
         // Redirigir a la lista de citas con un mensaje de éxito
-        return redirect()->route('appointments.index')->with('success', 'Appointment created successfully.');
+        return redirect()->route('appointments.index')->with('success', 'Cita creada correctamente.');
     }
 
     /**
@@ -236,7 +236,7 @@ class AppointmentController extends Controller
         $this->assertSlotAvailable($validated, $appointment);   // Comprobar que el horario seleccionado está disponible para la cita específica
         $appointment->update($request->only(['date', 'time', 'status', 'client_id', 'pet_id', 'user_id']));
         $appointment->services()->sync($validated['service_ids']);
-        return redirect()->route('appointments.index')->with('success', 'Appointment updated successfully.');
+        return redirect()->route('appointments.index')->with('success', 'Cita actualizada correctamente.');
     }
 
     /**
@@ -291,7 +291,7 @@ class AppointmentController extends Controller
         // Cambiar el estado de la cita específica
         $appointment->update(['status' => $request->input('status')]);
         // Redirigir a la lista de citas con un mensaje de éxito
-        return redirect()->route('appointments.index')->with('success', 'Appointment status updated successfully.');
+        return redirect()->route('appointments.index')->with('success', 'Estado de la cita actualizado correctamente.');
     }
 
 
@@ -305,6 +305,6 @@ class AppointmentController extends Controller
     { 
         $this->authorize('delete', $appointment);   //  Comprobar que el usuario tiene permiso para eliminar la cita específica
         $appointment->delete();         // Eliminar la cita específica de la base de datos
-        return redirect()->route('appointments.index')->with('success', 'Appointment deleted successfully.');
+        return redirect()->route('appointments.index')->with('success', 'Cita eliminada correctamente.');
     } 
 }

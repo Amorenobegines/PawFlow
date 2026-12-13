@@ -135,14 +135,58 @@ test('client can change their password', function () {
     $this->actingAs($client, 'client')
         ->put(route('client.password.update'), [
             'current_password' => 'old-password',
-            'password' => 'new-password',
-            'password_confirmation' => 'new-password',
+            'password' => 'NewPassword123!',
+            'password_confirmation' => 'NewPassword123!',
         ])
         ->assertSessionHasNoErrors()
         ->assertRedirect();
 
-    $this->assertTrue(password_verify('new-password', $client->fresh()->password));
+    $this->assertTrue(password_verify('NewPassword123!', $client->fresh()->password));
 });
+
+test('client profile rejects phone numbers that are not exactly nine digits', function (string $phone) {
+    $client = Client::create([
+        'name' => 'Cliente',
+        'last_name' => 'Prueba',
+        'email' => 'phone-client@example.com',
+        'password' => 'password',
+    ]);
+
+    $this->actingAs($client, 'client')
+        ->patch(route('client.profile.update'), [
+            'name' => $client->name,
+            'last_name' => $client->last_name,
+            'email' => $client->email,
+            'phone' => $phone,
+        ])
+        ->assertSessionHasErrors('phone');
+})->with([
+    'too short' => ['12345678'],
+    'too long' => ['1234567890'],
+    'contains letters' => ['12345abcd'],
+]);
+
+test('client cannot change to a password missing a required character type', function (string $password) {
+    $client = Client::create([
+        'name' => 'Cliente',
+        'last_name' => 'Prueba',
+        'email' => 'weak-password-client@example.com',
+        'password' => 'old-password',
+    ]);
+
+    $this->actingAs($client, 'client')
+        ->put(route('client.password.update'), [
+            'current_password' => 'old-password',
+            'password' => $password,
+            'password_confirmation' => $password,
+        ])
+        ->assertSessionHasErrorsIn('updatePassword', 'password');
+})->with([
+    'missing lowercase' => ['PASSWORD123!'],
+    'missing uppercase' => ['password123!'],
+    'missing number' => ['Password!!!!'],
+    'missing symbol' => ['Password123'],
+]);
 
 test('client can delete their account with their current password', function () {
     $client = Client::create([

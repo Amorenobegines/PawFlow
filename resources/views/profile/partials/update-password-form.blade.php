@@ -25,8 +25,11 @@
         <div>
             <x-input-label for="update_password_password" :value="__('Nueva Contraseña')" />
             <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full"
-                autocomplete="new-password" />
+                minlength="8" autocomplete="new-password" />
             <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
+            <p class="mt-1 text-xs text-gray-500">
+                {{ __('Debe tener al menos 8 caracteres, una minúscula, una mayúscula, un número y un símbolo.') }}
+            </p>
         </div>
 
         <div>

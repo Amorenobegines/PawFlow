@@ -35,7 +35,7 @@ class ProfileUpdateRequest extends FormRequest
         if ($user instanceof Client) {
             $rules += [
                 'last_name' => ['required', 'string', 'max:255'],
-                'phone' => ['nullable', 'string', 'max:20'],
+                'phone' => ['nullable', 'string', 'digits:9'],
                 'address' => ['nullable', 'string', 'max:255'],
             ];
         }

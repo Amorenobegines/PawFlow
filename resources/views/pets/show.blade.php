@@ -27,7 +27,7 @@
                     </div>
                     <div>
                         <dt class="text-sm font-medium text-gray-500">Género</dt>
-                        <dd class="mt-1 text-gray-900">{{ $pet->gender }}</dd>
+                        <dd class="mt-1 text-gray-900">{{ $pet->gender_label }}</dd>
                     </div>
                     <div>
                         <dt class="text-sm font-medium text-gray-500">Alergias</dt>

@@ -41,7 +41,7 @@
             {{-- MENSAJE DE ÉXITO --}}
             @if (session('success'))
                 <div
-                    class="mb-6 rounded-xl
+                    class="mb-2 rounded-xl
                             bg-green-50 border border-green-100
                             text-green-700 px-5 py-4">
 
@@ -98,7 +98,7 @@
                         <div
                             class="bg-white rounded-2xl
                                     shadow-sm border border-gray-100
-                                    overflow-hidden">
+                                    overflow-hidden flex h-full flex-col">
 
                             {{-- FOTO --}}
                             <div
@@ -117,7 +117,7 @@
 
 
                             {{-- INFORMACIÓN --}}
-                            <div class="p-6">
+                            <div class="p-6 flex-1">
 
                                 <h2 class="text-xl font-bold text-gray-800">
                                     {{ $pet->name }}
@@ -150,7 +150,7 @@
                                             class="fa-solid fa-venus-mars
                                                   w-5 text-pink-400"></i>
 
-                                        {{ $pet->gender }}
+                                        {{ $pet->gender_label }}
                                     </p>
 
                                 </div>
@@ -171,7 +171,7 @@
 
                             </div>
 
-                            <div class="flex gap-3 mt-6 pt-5 border-t border-gray-100">
+                            <div class="mt-auto flex gap-3 border-t border-gray-100">
 
                                 <a href="{{ route('client.pets.edit', $pet) }}"
                                     class="flex-1 text-center px-4 py-2 rounded-xl

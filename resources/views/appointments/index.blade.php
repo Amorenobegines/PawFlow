@@ -280,7 +280,7 @@
                                         @can('view', $appointmentItem)
                                             <a href="{{ route('appointments.show', $appointmentItem->id) }}"
                                                 class="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-pink-50 px-3 py-2 text-xs font-semibold text-pink-700 transition hover:bg-pink-100">
-                                                <i class="fa-solid fa-eye mr-1.5"></i>Ver
+                                                <i class="fa-solid fa-eye mr-1.5"></i>Ficha
                                             </a>
                                         @endcan
                                         @can('update', $appointmentItem)

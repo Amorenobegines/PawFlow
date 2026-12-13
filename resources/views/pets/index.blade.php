@@ -201,7 +201,7 @@
                                 <td class="px-4 py-2">{{ $pet->breed }}</td>
                                 <td class="px-4 py-2">{{ $pet->age }}</td>
                                 <td class="px-4 py-2">{{ $pet->weight }}</td>
-                                <td class="px-4 py-2">{{ $pet->gender }}</td>
+                                <td class="px-4 py-2">{{ $pet->gender_label }}</td>
                                 <td class="px-4 py-2">{{ $pet->allergic ? 'Sí' : 'No' }}</td>
                                 <td class="px-4 py-2">{{ $pet->observations }}</td>
                                 <td class="px-4 py-2">

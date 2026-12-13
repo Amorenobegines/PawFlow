@@ -34,11 +34,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();  // Regenerar la sesión para proteger contra ataques de fijación de sesión
 
-        $destination = Auth::guard('client')->check()
-            ? route('client.dashboard', absolute: false)
-            : route('dashboard', absolute: false);
+        if (Auth::guard('client')->check()) {
+            return redirect()->route('client.dashboard');
+        }
 
-        return redirect()->intended($destination);  // Redirigir al usuario a la página de destino prevista después de iniciar sesión
+        return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**

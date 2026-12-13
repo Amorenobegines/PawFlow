@@ -38,8 +38,9 @@
 
             <div>
                 <x-input-label for="phone" :value="__('Teléfono')" />
-                <x-text-input id="phone" name="phone" type="tel" class="mt-1 block w-full"
-                    :value="old('phone', $user->phone)" autocomplete="tel" />
+                <x-text-input id="phone" name="phone" type="text" inputmode="numeric" pattern="[0-9]{9}"
+                    maxlength="9" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9)"
+                    class="mt-1 block w-full" :value="old('phone', $user->phone)" autocomplete="tel" />
                 <x-input-error class="mt-2" :messages="$errors->get('phone')" />
             </div>
 

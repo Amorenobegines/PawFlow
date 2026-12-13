@@ -25,6 +25,15 @@ class Pet extends Model
         'client_id',
     ];
     
+    public function getGenderLabelAttribute(): string
+    {
+        return match (strtolower($this->gender)) {
+            'male' => 'Macho',
+            'female' => 'Hembra',
+            default => $this->gender,
+        };
+    }
+
     /**
      *  Obtiene la relación con el modelo Client.
      *  Relación N:1 - una mascota pertenece a un cliente

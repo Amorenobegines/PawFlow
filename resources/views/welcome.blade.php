@@ -109,7 +109,31 @@
                             class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f4edda] text-2xl">💛</span>
                         <h3 class="mt-6 text-xl font-extrabold">Higiene y bienestar</h3>
                         <p class="mt-3 leading-7 text-[#62736b]">Atención a esos pequeños cuidados que ayudan a que se
-                            sienta limpio, cómodo y bien cuidado.</p>
+                            sienta limpio, cómodo y bien atendido.</p>
+                    </article>
+                    <article
+                        class="rounded-3xl border border-[#e9e8df] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                        <span aria-hidden="true"
+                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f7f0e9] text-2xl">🧴</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Spa & Tratamientos especiales</h3>
+                        <p class="mt-3 leading-7 text-[#62736b]">Tratamientos relajantes y revitalizantes para mejorar
+                            su bienestar general.</p>
+                    </article>
+                    <article
+                        class="rounded-3xl border border-[#e9e8df] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                        <span aria-hidden="true"
+                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f0f0f0] text-2xl">🧽</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Mantenimiento</h3>
+                        <p class="mt-3 leading-7 text-[#62736b]">Cuidado regular para mantener su pelaje y piel en
+                            perfectas condiciones.</p>
+                    </article>
+                    <article
+                        class="rounded-3xl border border-[#e9e8df] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                        <span aria-hidden="true"
+                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f0f0f0] text-2xl">🧼</span>
+                        <h3 class="mt-6 text-xl font-extrabold">Limpieza de oídos y uñas</h3>
+                        <p class="mt-3 leading-7 text-[#62736b]">Pequeños cuidados que marcan la diferencia en su
+                            bienestar y comodidad.</p>
                     </article>
                 </div>
             </div>
@@ -161,18 +185,18 @@
                         @include('blog.partials.post-card', ['post' => $post])
                     @endforeach
                 </div>
-                <div class="mt-10 text-center">
+                <div class="mt-8 text-center">
                     <a href="{{ route('blog.index') }}"
-                        class="inline-flex items-center gap-2 rounded-full bg-[#20312b] px-6 py-3 font-bold text-white transition hover:bg-[#314b40]">
+                        class="inline-flex items-center gap-2 rounded-full bg-[#f18c72] px-6 py-3 font-bold text-white transition hover:bg-[#314b40]">
                         Ver todos los artículos <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <section id="contacto" class="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
+        <section id="contacto" class="scroll-mt-14 px-5 py-20 sm:px-8 lg:py-24">
             <div
-                class="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-[#20312b] px-7 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
+                class="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-teal-600 px-7 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
                 <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-[#ffc6ae]">¿Listos para su
                     próximo
                     mimo?</p>

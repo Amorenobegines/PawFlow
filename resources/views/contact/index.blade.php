@@ -31,7 +31,7 @@
                                 <i cl ass="fa-brands fa-whatsapp text-lg"></i>
                                 Escríbenos por WhatsApp
                             </a>
-                            <a href="{{ route('appointments.create') }}"
+                            <a href="{{ route('client.appointments.create') }}"
                                 class="inline-flex items-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-5 py-3 font-semibold text-pink-700 transition hover:bg-pink-100 ">
                                 <i class="fa-regular fa-calendar"></i>
                                 Pedir cita

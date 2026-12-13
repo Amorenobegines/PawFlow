@@ -171,6 +171,7 @@
                 <script>
                     (() => {
                         const form = document.querySelector('[data-availability-url]');
+                        const petSelect = document.getElementById('pet_id');
                         const dateInput = document.getElementById('date');
                         const staffSelect = document.getElementById('user_id');
                         const serviceCheckboxes = Array.from(form.querySelectorAll('[data-service-checkbox]'));
@@ -183,6 +184,15 @@
                         if (!form || !dateInput || !staffSelect || !timeSelect || !message || !submitButton) {
                             return;
                         }
+
+                        const updatePetValidationMessage = () => {
+                            petSelect.setCustomValidity(
+                                petSelect.value ? '' : 'Selecciona la mascota para reservar la cita.',
+                            );
+                        };
+
+                        petSelect.addEventListener('change', updatePetValidationMessage);
+                        updatePetValidationMessage();
 
                         const refreshAvailability = async () => {
                             const selectedTime = timeSelect.value;

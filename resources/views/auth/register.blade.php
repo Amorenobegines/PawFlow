@@ -30,6 +30,16 @@
             <p class="text-gray-500 text-sm leading-relaxed max-w-xs">
                 Los mejores cuidados para el rey de la casa.
             </p>
+
+            <a href="{{ url('/') }}"
+                class="mt-6 inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-5 py-2.5 text-sm font-semibold text-pink-600 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-300 hover:bg-pink-100">
+                <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7"></path>
+                    <path d="M5 9v11h14V9M9 20v-7h6v7"></path>
+                </svg>
+                Ir al inicio
+            </a>
         </aside>
 
         <main class="w-full md:w-3/5 px-6 py-8 sm:px-10 md:px-12 md:py-10 flex flex-col justify-center">
